@@ -1,10 +1,10 @@
 using System.IO;
 using System.Windows;
-using WpfApp.Data;
+using WpfApp.View;
 using WpfApp.Model;
 using WpfApp.ViewModel;
 
-namespace WpfApp.View;
+namespace WpfApp.Services;
 
 public sealed class CompanyDialogs : ICompanyDialogs
 {

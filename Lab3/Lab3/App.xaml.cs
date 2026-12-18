@@ -1,5 +1,5 @@
 using System.Windows;
-using WpfApp.View;
+using WpfApp.Services;
 using WpfApp.ViewModel;
 
 namespace WpfApp;
