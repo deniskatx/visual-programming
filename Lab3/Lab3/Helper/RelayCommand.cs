@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Input;
 
-namespace WpfApp.Helper
+namespace WpfAppl.Helper
 {
     public class RelayCommand : ICommand
     {

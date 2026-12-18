@@ -4,7 +4,7 @@
   <UseWPF>true</UseWPF>
   <LangVersion>latest</LangVersion>
   <ImplicitUsings>enable</ImplicitUsings>
-  <RootNamespace>WpfApp</RootNamespace>
+  <RootNamespace>WpfAppl</RootNamespace>
   <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
 </PropertyGroup><ItemGroup>
   <PackageReference Include="EntityFramework" Version="6.4.4" />

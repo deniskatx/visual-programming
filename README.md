@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Сотрудники и должности. WPF и MVVM | [Lab1](Lab1/) | [Решение](Lab1/LABA1.1WW2KYPC.sln) |
 | 2 | Чтение и запись данных в JSON | [Lab2](Lab2/) | [Исходные данные](Lab2/Lab2/DataModels/) |
-| 3 | Работа с базой данных через Entity Framework 6 | [Lab3](Lab3/) | [Модель данных](Lab3/Lab3/Data/CompanyEntities.cs) |
+| 3 | Работа с базой данных через Entity Framework 6 | [Lab3](Lab3/) | [Модель данных](Lab3/Lab3/CompanyEntities.cs) |
 | 4 | Параллельная сортировка массивов. Thread, Task и async/await | [Lab4](Lab4/) | [Замеры](Lab4/Замеры.txt) |
 | 5 | Интерактивное веб-приложение на ASP.NET Core Blazor | [Lab5](Lab5/) | [Инструкция](Lab5/Запуск.txt) |
 
@@ -15,6 +15,6 @@
 Скачайте репозиторий через **Code → Download ZIP** и распакуйте архив. Откройте файл `.sln` из папки нужной работы в Visual Studio, дождитесь восстановления пакетов NuGet и нажмите **F5**.
 
 - **Lab1 и Lab2** — Windows, WPF и .NET 8.
-- **Lab3** — .NET Framework 4.8 Developer Pack и SQL Server Express LocalDB. При первом запуске создаётся база `Tashbulatov_Lab3_Company`.
+- **Lab3** — .NET Framework 4.8 Developer Pack и SQL Server Express LocalDB. При первом обращении к данным создаётся база `WpfAppl.CompanyEntities`. В пустой базе сначала добавьте должность, затем сотрудника. Удаление должности удаляет и всех сотрудников с этой должностью.
 - **Lab4** — WPF и .NET 9. Для сравнения времени запустите все сортировки на одном наборе данных с лимитами 1 и 4.
 - **Lab5** — ASP.NET Core и .NET 9. Выберите профиль `http` и откройте [localhost:5239](http://localhost:5239) после запуска. Для проверки синхронизации откройте один раздел в двух окнах. Изменения хранятся до остановки сервера.

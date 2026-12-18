@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace WpfApp.View
+namespace WpfAppl.View
 {
     /// <summary>
     /// Логика взаимодействия для WindowNewRole.xaml

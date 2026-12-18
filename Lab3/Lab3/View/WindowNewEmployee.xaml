@@ -1,16 +1,18 @@
-<Window x:Class="WpfApp.View.WindowNewEmployee"
+<Window x:Class="WpfAppl.View.WindowNewEmployee"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfApp.View"
+        xmlns:vm="clr-namespace:WpfAppl.ViewModel"
         mc:Ignorable="d"
         Title="Новый сотрудник" Height="300" Width="320"
-        WindowStartupLocation="CenterOwner" Language="ru-RU" ResizeMode="NoResize">
+        WindowStartupLocation="CenterScreen" Language="ru-RU" ResizeMode="NoResize">
+    <Window.Resources>
+        <vm:RoleViewModel x:Key="roleViewModel"/>
+        <CollectionViewSource x:Key="listRole" Source="{Binding ListRole, Source={StaticResource roleViewModel}}"/>
+    </Window.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -21,26 +23,27 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        
 
-        <Label Grid.Row="1" Grid.Column="0" Content="Должность:" HorizontalAlignment="Right" Margin="5"/>
-        <ComboBox x:Name="CbRole" Grid.Row="1" Grid.Column="1" Margin="5"
+        <Label Grid.Row="0" Grid.Column="0" Content="Должность:" HorizontalAlignment="Right" Margin="5"/>
+        <ComboBox x:Name="CbRole" Grid.Row="0" Grid.Column="1" Height="20" Width="130"
+                  HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5"
+                  ItemsSource="{Binding Source={StaticResource listRole}}"
                   DisplayMemberPath="NameRole"
-                  SelectedValuePath="Id"
-                  SelectedValue="{Binding RoleId, Mode=TwoWay}"/>
+                  SelectedValue="{Binding Path=RoleId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  SelectedValuePath="Id"/>
 
-        <Label Grid.Row="2" Grid.Column="0" Content="Фамилия:" HorizontalAlignment="Right" Margin="5"/>
-        <TextBox MaxLength="100" x:Name="TbLastName" Grid.Row="2" Grid.Column="1" Margin="5"
+        <Label Grid.Row="1" Grid.Column="0" Content="Фамилия:" HorizontalAlignment="Right" Margin="5"/>
+        <TextBox x:Name="TbLastName" Grid.Row="1" Grid.Column="1" Margin="5"
                  Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="3" Grid.Column="0" Content="Имя:" HorizontalAlignment="Right" Margin="5"/>
-        <TextBox MaxLength="100" x:Name="TbFirstName" Grid.Row="3" Grid.Column="1" Margin="5"
+        <Label Grid.Row="2" Grid.Column="0" Content="Имя:" HorizontalAlignment="Right" Margin="5"/>
+        <TextBox x:Name="TbFirstName" Grid.Row="2" Grid.Column="1" Margin="5"
                  Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="4" Grid.Column="0" Content="Дата рождения:" HorizontalAlignment="Right" Margin="5"/>
-        <DatePicker x:Name="ClBirthday" Grid.Row="4" Grid.Column="1" Margin="5" SelectedDate="{Binding Birthday, Mode=TwoWay}"/>
+        <Label Grid.Row="3" Grid.Column="0" Content="Дата рождения:" HorizontalAlignment="Right" Margin="5"/>
+        <DatePicker x:Name="ClBirthday" Grid.Row="3" Grid.Column="1" Margin="5" SelectedDate="{Binding Birthday, Mode=TwoWay}"/>
 
-        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal"
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom">
             <Button Content="Сохранить" Height="25" Width="75" Margin="5"
                     IsDefault="True" Click="BtSave_Click"/>

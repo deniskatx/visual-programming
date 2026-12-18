@@ -1,11 +1,17 @@
 using System.Windows;
+using WpfAppl.ViewModel;
 
-namespace WpfApp.View;
-
-public partial class WindowEmployee : Window
+namespace WpfAppl.View
 {
-    public WindowEmployee()
+    /// <summary>
+    /// Логика взаимодействия для WindowEmployee.xaml
+    /// </summary>
+    public partial class WindowEmployee : Window
     {
-        InitializeComponent();
+        public WindowEmployee()
+        {
+            InitializeComponent();
+            DataContext = new PersonViewModel();
+        }
     }
 }

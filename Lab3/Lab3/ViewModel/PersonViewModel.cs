@@ -1,57 +1,171 @@
+using System;
 using System.Collections.ObjectModel;
-using System.Data.Entity;
-using WpfApp.Data;
-using WpfApp.Helper;
-using WpfApp.Model;
+using System.Linq;
+using System.Windows;
+using WpfAppl.Helper;
+using WpfAppl.Model;
+using WpfAppl.View;
 
-namespace WpfApp.ViewModel;
-
-public class PersonViewModel : DatabaseViewModel
+namespace WpfAppl.ViewModel
 {
-    public ObservableCollection<Person> ListPerson { get; private set; }
-    public Person SelectedPerson { get; set; }
-    public RelayCommand AddPerson { get; }
-    public RelayCommand EditPerson { get; }
-    public RelayCommand DeletePerson { get; }
-
-    public PersonViewModel(ICompanyDialogs dialogs) : base(dialogs)
+    public class PersonViewModel
     {
-        AddPerson = new RelayCommand(_ => Run(db => Edit(db, null)));
-        EditPerson = new RelayCommand(_ => Run(db => Edit(db, SelectedPerson)), _ => SelectedPerson != null);
-        DeletePerson = new RelayCommand(_ => Run(Delete), _ => SelectedPerson != null);
-        Run(Load);
-    }
+        public ObservableCollection<Person> ListPerson { get; set; }
+        public Person SelectedPerson { get; set; }
 
-    private void Load(CompanyEntities db)
-    {
-        var people = db.Persons.AsNoTracking().Include(p => p.Role)
-            .OrderBy(p => p.LastName).ThenBy(p => p.FirstName).ToList();
-        ListPerson = new ObservableCollection<Person>(people);
-        SelectedPerson = null;
-        Changed(nameof(ListPerson));
-    }
-
-    private void Edit(CompanyEntities db, Person selected)
-    {
-        Person person = selected == null ? new Person { Birthday = DateTime.Today } : db.Persons.Find(selected.Id);
-        var roles = db.Roles.AsNoTracking().OrderBy(r => r.NameRole).ToList();
-        if (person != null && Dialogs.EditEmployee(person, roles,
-            selected == null ? "Новый сотрудник" : "Редактирование сотрудника"))
+        public PersonViewModel()
         {
-            if (selected == null) db.Persons.Add(person);
-            db.SaveChanges();
+            ListPerson = new ObservableCollection<Person>();
+            ListPerson = GetPersons();
         }
-        Load(db);
-    }
 
-    private void Delete(CompanyEntities db)
-    {
-        Person person = db.Persons.Find(SelectedPerson.Id);
-        if (person != null && Dialogs.ConfirmDeletion($"Удалить сотрудника {person.LastName} {person.FirstName}?"))
+        private ObservableCollection<Person> GetPersons()
         {
-            db.Persons.Remove(person);
-            db.SaveChanges();
+            using (var context = new CompanyEntities())
+            {
+                var query = from per in context.Persons.Include("Role")
+                            orderby per.LastName
+                            select per;
+                if (query.Count() != 0)
+                {
+                    foreach (var p in query)
+                    {
+                        ListPerson.Add(p);
+                    }
+                }
+            }
+            return ListPerson;
         }
-        Load(db);
+
+        #region AddPerson
+        private RelayCommand _addPerson;
+        public RelayCommand AddPerson
+        {
+            get
+            {
+                return _addPerson ??
+                    (_addPerson = new RelayCommand(obj =>
+                    {
+                        Person newPerson = new Person { Birthday = DateTime.Now };
+                        WindowNewEmployee wnPerson = new WindowNewEmployee
+                        {
+                            Title = "Новый сотрудник",
+                            DataContext = newPerson
+                        };
+                        wnPerson.ShowDialog();
+                        if (wnPerson.DialogResult == true)
+                        {
+                            using (var context = new CompanyEntities())
+                            {
+                                try
+                                {
+                                    Person ord = context.Persons.Add(newPerson);
+                                    context.SaveChanges();
+                                    ListPerson.Clear();
+                                    ListPerson = GetPersons();
+                                }
+                                catch (Exception ex)
+                                {
+                                    MessageBox.Show("\nОшибка добавления данных!\n" + ex.Message, "Предупреждение");
+                                }
+                            }
+                        }
+                    }, obj => true));
+            }
+        }
+        #endregion
+
+        #region EditPerson
+        private RelayCommand _editPerson;
+        public RelayCommand EditPerson
+        {
+            get
+            {
+                return _editPerson ??
+                    (_editPerson = new RelayCommand(obj =>
+                    {
+                        Person editPerson = SelectedPerson;
+                        WindowNewEmployee wnPerson = new WindowNewEmployee()
+                        {
+                            Title = "Редактирование данных сотрудника",
+                            DataContext = editPerson
+                        };
+                        wnPerson.ShowDialog();
+                        if (wnPerson.DialogResult == true)
+                        {
+                            using (var context = new CompanyEntities())
+                            {
+                                Person person = context.Persons.Find(editPerson.Id);
+                                if (person != null)
+                                {
+                                    if (person.RoleId != editPerson.RoleId)
+                                        person.RoleId = editPerson.RoleId;
+                                    if (person.FirstName != editPerson.FirstName)
+                                        person.FirstName = editPerson.FirstName;
+                                    if (person.LastName != editPerson.LastName)
+                                        person.LastName = editPerson.LastName;
+                                    if (person.Birthday != editPerson.Birthday)
+                                        person.Birthday = editPerson.Birthday;
+                                    try
+                                    {
+                                        context.SaveChanges();
+                                        ListPerson.Clear();
+                                        ListPerson = GetPersons();
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        MessageBox.Show("\nОшибка редактирования данных!\n" + ex.Message, "Предупреждение");
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            ListPerson.Clear();
+                            ListPerson = GetPersons();
+                        }
+                    }, obj => SelectedPerson != null && ListPerson.Count > 0));
+            }
+        }
+        #endregion
+
+        #region DeletePerson
+        private RelayCommand _deletePerson;
+        public RelayCommand DeletePerson
+        {
+            get
+            {
+                return _deletePerson ??
+                    (_deletePerson = new RelayCommand(obj =>
+                    {
+                        Person delPerson = SelectedPerson;
+                        using (var context = new CompanyEntities())
+                        {
+                            Person person = context.Persons.Find(delPerson.Id);
+                            if (person != null)
+                            {
+                                MessageBoxResult result = MessageBox.Show(
+                                    "Удалить данные по сотруднику: \nФамилия: " + person.LastName +
+                                    "\nИмя:" + person.FirstName,
+                                    "Предупреждение", MessageBoxButton.OKCancel);
+                                if (result == MessageBoxResult.OK)
+                                {
+                                    try
+                                    {
+                                        context.Persons.Remove(person);
+                                        context.SaveChanges();
+                                        ListPerson.Remove(delPerson);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        MessageBox.Show("\nОшибка удаления данных!\n" + ex.Message, "Предупреждение");
+                                    }
+                                }
+                            }
+                        }
+                    }, obj => SelectedPerson != null && ListPerson.Count > 0));
+            }
+        }
+        #endregion
     }
 }

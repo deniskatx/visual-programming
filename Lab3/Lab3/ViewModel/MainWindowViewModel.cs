@@ -1,17 +1,68 @@
-using WpfApp.Helper;
+using System.Windows;
+using WpfAppl.View;
+using WpfAppl.Helper;
 
-namespace WpfApp.ViewModel;
-
-public class MainWindowViewModel
+namespace WpfAppl.ViewModel
 {
-    public MainWindowViewModel(ICompanyDialogs dialogs)
+    /// <summary>
+    /// ViewModel главного окна: команды открытия окон и выхода из приложения
+    /// </summary>
+    public class MainWindowViewModel
     {
-        OpenEmployee = new RelayCommand(_ => dialogs.ShowEmployees());
-        OpenRole = new RelayCommand(_ => dialogs.ShowRoles());
-        ExitApp = new RelayCommand(_ => dialogs.Exit());
-    }
+        /// <summary>
+        /// команда открытия окна "Сотрудники"
+        /// </summary>
+        private RelayCommand openEmployee;
+        public RelayCommand OpenEmployee
+        {
+            get
+            {
+                return openEmployee ??
+                    (openEmployee = new RelayCommand(obj =>
+                    {
+                        WindowEmployee wnEmployee = new WindowEmployee
+                        {
+                            Title = "Сотрудники"
+                        };
+                        wnEmployee.ShowDialog();
+                    }));
+            }
+        }
 
-    public RelayCommand OpenEmployee { get; }
-    public RelayCommand OpenRole { get; }
-    public RelayCommand ExitApp { get; }
+        /// <summary>
+        /// команда открытия окна "Должности"
+        /// </summary>
+        private RelayCommand openRole;
+        public RelayCommand OpenRole
+        {
+            get
+            {
+                return openRole ??
+                    (openRole = new RelayCommand(obj =>
+                    {
+                        WindowRole wnRole = new WindowRole
+                        {
+                            Title = "Должности"
+                        };
+                        wnRole.ShowDialog();
+                    }));
+            }
+        }
+
+        /// <summary>
+        /// команда выхода из приложения
+        /// </summary>
+        private RelayCommand exitApp;
+        public RelayCommand ExitApp
+        {
+            get
+            {
+                return exitApp ??
+                    (exitApp = new RelayCommand(obj =>
+                    {
+                        Application.Current.Shutdown();
+                    }));
+            }
+        }
+    }
 }

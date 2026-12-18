@@ -1,11 +1,17 @@
 using System.Windows;
+using WpfAppl.ViewModel;
 
-namespace WpfApp;
-
-public partial class MainWindow : Window
+namespace WpfAppl
 {
-    public MainWindow()
+    /// <summary>
+    /// Логика взаимодействия для MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
     {
-        InitializeComponent();
+        public MainWindow()
+        {
+            InitializeComponent();
+            DataContext = new MainWindowViewModel();
+        }
     }
 }

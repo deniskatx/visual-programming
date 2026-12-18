@@ -1,11 +1,17 @@
-using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
-namespace WpfApp.Model;
-
-public class Role
+namespace WpfAppl.Model
 {
-    public int Id { get; set; }
-    [Required, MaxLength(120)]
-    public string NameRole { get; set; }
-    public virtual ICollection<Person> Persons { get; set; } = new List<Person>();
+    public class Role
+    {
+        public int Id { get; set; }
+        public string NameRole { get; set; }
+
+        public Role()
+        {
+            this.Persons = new HashSet<Person>();
+        }
+
+        public virtual ICollection<Person> Persons { get; set; }
+    }
 }

@@ -1,16 +1,8 @@
 using System.Windows;
-using WpfApp.Services;
-using WpfApp.ViewModel;
 
-namespace WpfApp;
-
-public partial class App : Application
+namespace WpfAppl
 {
-    protected override void OnStartup(StartupEventArgs e)
+    public partial class App : Application
     {
-        base.OnStartup(e);
-        var dialogs = new CompanyDialogs(this);
-        MainWindow = new MainWindow { DataContext = new MainWindowViewModel(dialogs) };
-        MainWindow.Show();
     }
 }

@@ -1,11 +1,17 @@
 using System.Windows;
+using WpfAppl.ViewModel;
 
-namespace WpfApp.View;
-
-public partial class WindowRole : Window
+namespace WpfAppl.View
 {
-    public WindowRole()
+    /// <summary>
+    /// Логика взаимодействия для WindowRole.xaml
+    /// </summary>
+    public partial class WindowRole : Window
     {
-        InitializeComponent();
+        public WindowRole()
+        {
+            InitializeComponent();
+            DataContext = new RoleViewModel();
+        }
     }
 }

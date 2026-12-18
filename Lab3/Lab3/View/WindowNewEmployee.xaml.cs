@@ -1,14 +1,12 @@
 using System.Windows;
-using WpfApp.Model;
 
-namespace WpfApp.View;
+namespace WpfAppl.View;
 
 public partial class WindowNewEmployee : Window
 {
-    public WindowNewEmployee(IReadOnlyList<Role> roles)
+    public WindowNewEmployee()
     {
         InitializeComponent();
-        CbRole.ItemsSource = roles;
     }
 
     private void BtSave_Click(object sender, RoutedEventArgs e)
